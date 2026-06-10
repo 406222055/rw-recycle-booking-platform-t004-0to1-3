@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>旧物回收上门预约服务平台</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Recycle Booking</p>
+        <h1>旧物回收上门预约服务平台</h1>
+      </div>
+      <div class="summary">
+        <span id="summaryTotal">0 单</span>
+        <small>当前预约</small>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="appointments" aria-selected="true">预约处理</button>
+      <button class="tab" role="tab" data-tab="recyclers" aria-selected="false">师傅档案</button>
+    </nav>
+
+    <main class="shell">
+      <section class="tab-panel" data-panel="appointments" role="tabpanel">
+        <section class="booking-panel" aria-labelledby="bookingTitle">
+          <div class="section-heading">
+            <p class="eyebrow">用户预约</p>
+            <h2 id="bookingTitle">提交上门回收需求</h2>
+          </div>
+
+          <form id="bookingForm" class="form-grid">
+            <label>
+              联系人
+              <input name="customerName" placeholder="例如：王女士" required>
+            </label>
+            <label>
+              联系电话
+              <input name="phone" placeholder="11 位手机号" inputmode="numeric" required>
+            </label>
+            <label class="wide">
+              上门地址
+              <input name="address" placeholder="小区、楼栋、门牌号" required>
+            </label>
+            <label>
+              回收品类
+              <select name="category" id="categorySelect" required></select>
+            </label>
+            <label>
+              预约日期
+              <input name="preferredDate" type="date" required>
+            </label>
+            <label>
+              预约时段
+              <select name="preferredTime" required>
+                <option value="09:00-12:00">09:00-12:00</option>
+                <option value="14:00-18:00">14:00-18:00</option>
+                <option value="18:00-20:00">18:00-20:00</option>
+              </select>
+            </label>
+            <label class="wide">
+              物品说明
+              <textarea name="itemDescription" rows="4" placeholder="写清物品数量、大小、楼层、电梯情况" required></textarea>
+            </label>
+            <label class="wide">
+              备注
+              <input name="note" placeholder="可填写停车、搬运或联系时间要求">
+            </label>
+            <button type="submit">提交预约</button>
+            <p id="formMessage" class="message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="operations-panel" aria-labelledby="operationsTitle">
+          <div class="section-heading">
+            <p class="eyebrow">平台处理</p>
+            <h2 id="operationsTitle">预约单处理</h2>
+          </div>
+
+          <div class="filters">
+            <select id="statusFilter" aria-label="按状态筛选">
+              <option value="all">全部状态</option>
+              <option value="pending">待确认</option>
+              <option value="scheduled">已预约</option>
+              <option value="assigned">已派单</option>
+              <option value="completed">已完成</option>
+              <option value="cancelled">已取消</option>
+            </select>
+            <input id="keywordInput" placeholder="搜索联系人、电话、地址或物品">
+          </div>
+
+          <div id="appointmentList" class="appointment-list"></div>
+        </section>
+      </section>
+
+      <section class="tab-panel hidden" data-panel="recyclers" role="tabpanel">
+        <section class="recycler-form-panel" aria-labelledby="recyclerFormTitle">
+          <div class="section-heading">
+            <p class="eyebrow">档案维护</p>
+            <h2 id="recyclerFormTitle"><span id="recyclerFormTitleMain">新增回收师傅</span></h2>
+          </div>
+
+          <form id="recyclerForm" class="form-grid">
+            <input type="hidden" name="id">
+            <label>
+              师傅姓名
+              <input name="name" placeholder="例如：张师傅" required>
+            </label>
+            <label>
+              联系电话
+              <input name="phone" placeholder="11 位手机号" inputmode="numeric" required>
+            </label>
+            <label class="wide">
+              服务区域（多个用逗号分隔）
+              <input name="serviceAreasText" placeholder="例如：浦东新区,黄浦区,徐汇区" required>
+            </label>
+            <label class="wide">
+              擅长回收品类
+              <div id="categoryCheckboxes" class="checkbox-group"></div>
+            </label>
+            <label>
+              接单状态
+              <select name="status">
+                <option value="active">可接单</option>
+                <option value="inactive">已停用</option>
+              </select>
+            </label>
+            <label class="wide">
+              备注
+              <textarea name="note" rows="2" placeholder="师傅擅长方向、限制条件等"></textarea>
+            </label>
+            <div class="form-actions">
+              <button type="submit" id="recyclerSubmitBtn">保存师傅档案</button>
+              <button type="button" id="recyclerResetBtn" class="secondary">重置</button>
+            </div>
+            <p id="recyclerFormMessage" class="message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="recycler-list-panel" aria-labelledby="recyclerListTitle">
+          <div class="section-heading">
+            <p class="eyebrow">师傅列表</p>
+            <h2 id="recyclerListTitle">档案管理 <span class="badge muted" id="recyclerCount">0 人</span></h2>
+          </div>
+
+          <div class="filters">
+            <select id="recyclerStatusFilter" aria-label="按状态筛选师傅">
+              <option value="all">全部状态</option>
+              <option value="active">可接单</option>
+              <option value="inactive">已停用</option>
+            </select>
+            <input id="recyclerKeywordInput" placeholder="搜索姓名、电话或服务区域">
+          </div>
+
+          <div id="recyclerList" class="recycler-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

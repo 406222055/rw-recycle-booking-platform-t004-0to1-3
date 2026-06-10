@@ -1,0 +1,58 @@
+[
+  {
+    "id": "RC20260610001",
+    "name": "周师傅",
+    "phone": "13612345678",
+    "serviceAreas": [
+      "浦东新区",
+      "黄浦区",
+      "静安区"
+    ],
+    "categories": [
+      "appliance",
+      "furniture",
+      "metal"
+    ],
+    "status": "active",
+    "note": "从业 5 年，熟悉大家电搬运",
+    "createdAt": "2026-06-01T00:00:00.000Z",
+    "updatedAt": "2026-06-01T00:00:00.000Z"
+  },
+  {
+    "id": "RC20260610002",
+    "name": "李师傅",
+    "phone": "13787654321",
+    "serviceAreas": [
+      "徐汇区",
+      "长宁区",
+      "闵行区"
+    ],
+    "categories": [
+      "furniture",
+      "digital",
+      "metal"
+    ],
+    "status": "active",
+    "note": "擅长数码产品鉴定",
+    "createdAt": "2026-06-02T00:00:00.000Z",
+    "updatedAt": "2026-06-02T00:00:00.000Z"
+  },
+  {
+    "id": "RC20260610003",
+    "name": "王师傅",
+    "phone": "13811112222",
+    "serviceAreas": [
+      "杨浦区",
+      "虹口区",
+      "宝山区"
+    ],
+    "categories": [
+      "appliance",
+      "digital"
+    ],
+    "status": "inactive",
+    "note": "家中有事暂停接单",
+    "createdAt": "2026-06-03T00:00:00.000Z",
+    "updatedAt": "2026-06-08T00:00:00.000Z"
+  }
+]
